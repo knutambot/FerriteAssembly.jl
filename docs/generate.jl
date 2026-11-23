@@ -6,7 +6,7 @@ function clean_output_files(dir)
     num_deleted = 0
     cd(dir) do
         for file in readdir()
-            if any(ext -> endswith(file, ext), (".vtu", ".pvd"))
+            if any(ext -> endswith(file, ext), (".vtu", ".pvd", ".vtkhdf"))
                 rm(file)
                 num_deleted += 1
             end

@@ -12,6 +12,7 @@
 
 *.vtu
 *.pvd
+*.vtkhdf
 *.inp
 *.svg
 *.png

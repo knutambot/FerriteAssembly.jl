@@ -26,6 +26,7 @@ tutorials = [
     "iga.jl",
     "phasefield_fracture.jl",
     "generalized_plane_stress.jl",
+    "thermomechanical_dogbone.jl",
     ]
 generated_tutorials = build_examples(tutorials; type="tutorials")
 howto = [
