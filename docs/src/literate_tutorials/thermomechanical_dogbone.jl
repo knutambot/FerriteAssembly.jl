@@ -185,8 +185,8 @@ end;
 # We create a structured mesh by mapping a rectangular grid, such that the element edges coincide
 # with the start and end of the transition regions. The facetsets `"left"` and `"right"` are then the
 # grip ends, while `"top"` and `"bottom"` are the specimen edges.
-function create_dogbone_grid(; n_grip = 8, n_transition = 16, n_gauge = 20, n_width = 8)
-    counts = [n_grip, n_transition, n_gauge, n_transition, n_grip]
+function create_dogbone_grid(n_scale = 1; n_grip = 8, n_transition = 16, n_gauge = 20, n_width = 8)
+    counts = [n_grip, n_transition, n_gauge, n_transition, n_grip] * n_scale
     ξ_breaks = -1 .+ 2 .* cumsum([0; counts]) ./ sum(counts)
     x_breaks = [-L_total / 2, -x_transition, -L_gauge / 2, L_gauge / 2, x_transition, L_total / 2]
     function mapping(p::Vec{2})
